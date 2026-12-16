@@ -6,7 +6,7 @@
 	"scripts": {
 		"lint": "eslint --fix src/**/*.ts",
 		"test": "jest",
-		"build": "npm run lint && npm run test && rimraf dist && webpack && cpx src/appsscript.json dist && cpx \"src/**/*.html\" dist",
+		"build": "npm run lint && npm run test && rimraf dist && webpack && node scripts/copy-app-assets.cjs",
 		"push": "npm run build && clasp push"
 	},
 	"repository": {
@@ -29,7 +29,6 @@
 		"@types/jest": "26.0.24",
 		"@typescript-eslint/eslint-plugin": "5.62.0",
 		"@typescript-eslint/parser": "5.62.0",
-		"cpx": "1.5.0",
 		"eslint": "8.57.1",
 		"eslint-config-prettier": "8.3.0",
 		"eslint-plugin-prettier": "4.2.5",
@@ -60,6 +59,9 @@
 	"overrides": {
 		"@istanbuljs/load-nyc-config": {
 			"js-yaml": "4.2.0"
+		},
+		"sane": {
+			"micromatch": "4.0.8"
 		}
 	}
 }
