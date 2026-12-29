@@ -58,7 +58,7 @@
 	},
 	"overrides": {
 		"@istanbuljs/load-nyc-config": {
-			"js-yaml": "4.2.0"
+			"js-yaml": "4.3.2"
 		},
 		"sane": {
 			"micromatch": "4.0.8"
